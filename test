@@ -1,1 +1,25 @@
 hola desde test
+
+$(document).ready(function () {
+    // 1. Inicializar UNA sola vez
+    $("#mando, #reparticion").select2();
+    $("#usuario").select2({ minimumInputLength: 3 });
+
+    // 2. Cargar valores
+    var texto = $('#usuario').val();
+    var url = "<?php echo URL ?>permiso/seleccionarMandoArea/" + texto;
+
+    $.post(url, function (data) {
+        var array = data.split(",");
+        var mando = $.trim(array[1]);
+        var reparticion = $.trim(array[0]);
+
+        $("#mando").select2('val', mando);
+        $("#reparticion").select2('val', reparticion);
+
+        // Verificación (quitar después)
+        if ($("#reparticion").val() !== reparticion) {
+            console.warn('Repartición no calzó', reparticion, $("#reparticion").val());
+        }
+    });
+});
